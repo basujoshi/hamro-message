@@ -67,6 +67,105 @@ footer{text-align:center;padding:28px 16px;color:#718087;font-size:13px}
  .wrap{padding:12px}.grid{grid-template-columns:1fr 1fr;gap:9px}
  .card{padding:14px}.search button{padding:0 14px}.search{gap:7px}
 }
+
+.notice{
+  display:flex;gap:14px;align-items:flex-start;
+  background:linear-gradient(135deg,#fffdf4,#fff8df);
+  border:1px solid #efd27b;border-left:5px solid #f59e0b;
+  border-radius:20px;padding:18px;margin-bottom:16px;
+  box-shadow:0 8px 24px #00000009
+}
+.noticeIcon{
+  width:44px;height:44px;min-width:44px;border-radius:14px;
+  background:#fff0bd;display:grid;place-items:center;font-size:23px
+}
+.noticeBadge{
+  display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;
+  color:#8a5a00;background:#ffedb2;padding:5px 8px;border-radius:999px;margin-bottom:7px
+}
+.notice h2{margin:0 0 8px;font-size:19px;color:#684400}
+.notice p{margin:0 0 7px;color:#5f4b2a;font-size:14px;line-height:1.62}
+.notice p:last-child{margin-bottom:0}
+
+.supportModal{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(4,16,20,.72);backdrop-filter:blur(11px)
+}
+.supportModal.show{display:flex}
+.supportBox{
+  width:min(510px,100%);background:#fff;border-radius:28px;overflow:hidden;
+  box-shadow:0 28px 90px #0008;animation:supportIn .25s cubic-bezier(.2,.8,.2,1)
+}
+@keyframes supportIn{
+  from{opacity:0;transform:translateY(18px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+.supportHead{
+  background:linear-gradient(135deg,#075e54,#128c7e);
+  color:#fff;padding:20px;display:flex;align-items:center;gap:12px
+}
+.supportLogo{
+  width:50px;height:50px;border-radius:16px;background:#fff;color:#128c7e;
+  display:grid;place-items:center;font-size:25px;font-weight:800
+}
+.supportHead h3{margin:0;font-size:20px}.supportHead small{opacity:.86}
+.modalX{
+  border:0;background:#ffffff1b;color:#fff;width:40px;height:40px;border-radius:50%;
+  font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center
+}
+.modalX:hover{background:#ffffff30}
+.supportBody{padding:21px}
+.supportStatus{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;
+  background:#eaf8f2;color:#087653;font-size:12px;font-weight:800
+}
+.supportStatus span{
+  width:8px;height:8px;border-radius:50%;background:#16a34a;
+  box-shadow:0 0 0 4px #16a34a22
+}
+.supportIntro{color:var(--muted);line-height:1.55;margin:7px 0 14px}
+.emailCard{
+  display:flex;align-items:center;gap:12px;padding:14px;
+  border:1px solid var(--border);border-radius:17px;background:#f8fafb;margin:12px 0 15px
+}
+.emailIcon{
+  width:44px;height:44px;border-radius:13px;background:#e8f7f4;
+  display:grid;place-items:center;font-size:22px
+}
+.emailInfo{min-width:0;flex:1}.emailInfo strong{display:block;font-size:14px}
+.emailInfo span{display:block;color:#2563eb;font-size:13px;word-break:break-all;margin-top:3px}
+.copyMail{
+  border:0;background:#e7f0ff;color:#2563eb;border-radius:11px;
+  padding:9px 11px;font-size:12px;font-weight:800;cursor:pointer
+}
+.supportTips{display:grid;gap:8px;margin:14px 0}
+.supportTip{
+  padding:12px;border:1px solid var(--border);border-radius:14px;
+  background:#fafcfc;font-size:13px;color:#26343a
+}
+.supportTip small{display:block;color:var(--muted);margin:4px 0 0 24px;line-height:1.4}
+.mailOpen{
+  display:flex;align-items:center;justify-content:center;width:100%;
+  padding:14px 16px;border-radius:15px;background:var(--green2);
+  color:#fff;text-decoration:none;font-weight:800;box-shadow:0 7px 18px #128c7e33
+}
+.mailOpen:hover{filter:brightness(.96)}
+.modalClose{
+  width:100%;margin-top:9px;border:0;background:#f1f4f5;color:#445158;
+  border-radius:14px;padding:12px;font-weight:800;cursor:pointer
+}
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+  z-index:200;background:#172126;color:#fff;padding:11px 16px;border-radius:999px;
+  font-size:13px;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 8px 30px #0004
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:430px){
+  .notice{padding:14px;gap:10px}.notice h2{font-size:16px}.notice p{font-size:13px}
+  .supportModal{align-items:flex-end;padding:0}
+  .supportBox{width:100%;border-radius:27px 27px 0 0;max-height:93vh;overflow:auto}
+}
+
 </style>
 </head>
 <body>
@@ -78,6 +177,20 @@ footer{text-align:center;padding:28px 16px;color:#718087;font-size:13px}
 </header>
 
 <main class="wrap">
+
+  <section class="notice" aria-label="Important Notice and Terms of Use">
+    <div class="noticeIcon">ℹ️</div>
+    <div class="noticeContent">
+      <div class="noticeBadge">IMPORTANT INFORMATION</div>
+      <h2>Important Notice &amp; Terms of Use</h2>
+      <p><b>⚠️ Notice:</b> Hamro Message is an independent personal project, not a registered company or officially verified service.
+      It is provided "as is" without any guarantee. Your profile, messages, and media are stored on Google Firebase to run the app
+      and are never sold. We work to protect your data, but no online service can guarantee 100% security.</p>
+      <p>The admin may block or delete accounts, or remove content, without prior notice for rule violations, harmful posts, spam,
+      or emergencies. Users are fully responsible for what they post or share. By continuing, you agree to these terms.</p>
+    </div>
+  </section>
+
   <section class="hero">
     <h2>Help & Support</h2>
     <p>Find answers, learn how to use Hamro Message, manage your account, and keep your messages and personal data safe.</p>
@@ -141,8 +254,49 @@ footer{text-align:center;padding:28px 16px;color:#718087;font-size:13px}
       Before contacting support, note the problem, the screen where it happened, and any error message you saw.
       <b>Never send your password or OTP to anyone.</b>
     </p>
-    <button class="contactBtn" onclick="contactSupport()">Contact Support</button>
+    <button class="contactBtn" onclick="openSupportModal()">📩 Contact Support</button>
   </section>
+
+  <div id="supportModal" class="supportModal" onclick="closeSupportModal(event)" aria-hidden="true">
+    <div class="supportBox" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+      <div class="supportHead">
+        <div class="supportLogo">💬</div>
+        <div style="flex:1">
+          <h3 id="supportTitle">Hamro Message</h3>
+          <small>Official Support Center</small>
+        </div>
+        <button class="modalX" onclick="closeSupportModal()" aria-label="Close">×</button>
+      </div>
+
+      <div class="supportBody">
+        <div class="supportStatus"><span></span> Support channel available</div>
+        <h3 style="margin:12px 0 6px;font-size:21px">How can we help?</h3>
+        <p class="supportIntro">Send your issue directly to the Hamro Message support email. Your email app will open with a prepared support request.</p>
+
+        <div class="emailCard">
+          <div class="emailIcon">✉️</div>
+          <div class="emailInfo">
+            <strong>Support Email</strong>
+            <span id="supportEmailText">joshibasu12345@gmail.com</span>
+          </div>
+          <button class="copyMail" onclick="copySupportEmail()">Copy</button>
+        </div>
+
+        <div class="supportTips">
+          <div class="supportTip">📝 <b>Describe the problem</b><small>Tell us what happened and which screen or feature has the issue.</small></div>
+          <div class="supportTip">📱 <b>Include your device/browser</b><small>For example: Android, Chrome, Windows, etc.</small></div>
+          <div class="supportTip">🔒 <b>Never send passwords or OTPs</b><small>Support will never need your private password or OTP.</small></div>
+        </div>
+
+        <a class="mailOpen"
+           href="mailto:joshibasu12345@gmail.com?subject=Hamro%20Message%20Support%20Request&body=Hello%20Hamro%20Message%20Admin%2C%0A%0AI%20need%20help%20with%20Hamro%20Message.%0A%0AMy%20name%3A%20%0A%0AMy%20problem%3A%20%0A%0ADevice%2FBrowser%3A%20%0A%0AThank%20you."
+           onclick="closeSupportModal()">✉️ Open Email&nbsp;&nbsp;→</a>
+
+        <button class="modalClose" onclick="closeSupportModal()">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <footer>
@@ -200,12 +354,42 @@ function searchHelp(){
   : '<div class="result"><strong>No help found</strong><p>Try another keyword such as login, password, privacy, chat or settings.</p></div>';
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
-function contactSupport(){
- alert("  please contact the hamro message administrator Gmail  :- joshibasu12345@gmail.com ");
+function openSupportModal(){
+  const modal=document.getElementById("supportModal");
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
 }
+function closeSupportModal(e){
+  if(e && e.target && e.target.id!=="supportModal") return;
+  const modal=document.getElementById("supportModal");
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+function copySupportEmail(){
+  const email="joshibasu12345@gmail.com";
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(email).then(function(){
+      showToast("Support email copied ✓");
+    }).catch(function(){ showToast(email); });
+  }else{
+    showToast(email);
+  }
+}
+function showToast(message){
+  const t=document.getElementById("toast");
+  t.textContent=message;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer=setTimeout(function(){t.classList.remove("show");},1800);
+}
+
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSupportModal();});
 function goBack(){
  if(history.length>1) history.back(); else location.href="index.html";
 }
 </script>
+<div id="toast" class="toast"></div>
 </body>
 </html>
